@@ -1,12 +1,23 @@
 function _init()
- cls(0)
+    cls(0)
+    timer = 0
+    cartdata("goo_glide_v2")
+    unlocked_lvl = dget(0)
+    if unlocked_lvl < 1 then
+        unlocked_lvl = 1
+        dset(0, 1)
+    end
+    init_title_menu()
+    init_starfield()
+    _upd = update_title
+    _drw = draw_title
 end
 
 function _update60()
-
+    timer += 1
+    _upd()
 end
 
 function _draw()
- cls(0)
-
+    _drw()
 end

@@ -6,6 +6,7 @@ function init_levels()
     poptimer = 0
     levels = {
         { idx = 1, par=4, total=18, hint="fill the maze with goo\nto beat the level" },
+        { idx = 2, par=10, total=26, hint="press 🅾️ to\nrestart a level" },
     }
 end
 

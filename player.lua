@@ -14,15 +14,6 @@ function draw_player()
 end
 
 function update_player()
-
-    if btnp(4) then
-        reset_level()
-    end
-
-    if btnp(5) then
-        _upd = update_title
-        _drw = draw_title
-    end
     
     if player.state == "waiting" then -- on level load
         player.dx, player.dy = 0, 0
@@ -37,6 +28,17 @@ function update_player()
 
 
     elseif player.state == "idle" then -- waiting for input
+
+        -- level reset button
+        if btnp(4) then
+            reset_level()
+        end
+
+        -- return to main title screen
+        if btnp(5) then
+            _upd = update_title
+            _drw = draw_title
+        end
 
         if shake <= 0 then
             player.spr = 1
@@ -110,14 +112,16 @@ function update_player()
 
     elseif player.state == "success" then -- level is completed
         player.dx, player.dy = 0, 0
-        
-
-
-    elseif player.state == "completed" then -- all 40 levels completed
-        player.dx, player.dy = 0, 0
-
-
-
+        player.spr = 1
+        local nextlevel = lvl.idx+1
+        if btn(4) then 
+            if nextlevel <= #levels then
+                loadlevel(lvl.idx+1)
+            else
+                _upd = update_completed
+                _drw = draw_completed
+            end
+        end
     end
     
 

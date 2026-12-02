@@ -60,5 +60,9 @@ function get_percentage()
 end
 
 function show_level_end()
-    print("success", 5, 5, 7)
+    print("success", 40, 40, 7)
+end
+
+function show_game_end()
+    print("completed", 40, 40, 7)
 end

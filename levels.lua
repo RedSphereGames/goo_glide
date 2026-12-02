@@ -1,3 +1,56 @@
-levels = {
-    { indx = 1, par=0, total=0, hint="fill the maze with goo\nto beat the level" },
-}
+
+function init_levels()
+    levels = {}
+    cells = {}
+    moves = 0
+    poptimer = 0
+    levels = {
+        { idx = 1, par=4, total=18, hint="fill the maze with goo\nto beat the level" },
+    }
+end
+
+
+function draw_level()
+    map(lvl.celx,lvl.cely,0,16,16,12)
+end
+
+function get_spawn(cx, cy)
+  for ty = cy, cy + 11 do
+    for tx = cx, cx + 15 do
+      if fget(mget(tx, ty), 1) then
+        return tx - cx, ty - cy
+      end
+    end
+  end
+  return 1, 1
+end
+
+function loadlevel(idx)
+    lvl = levels[idx]
+    lvl.idx = idx
+    lvl.celx = ((idx - 1) % 8) * 16
+    lvl.cely = flr((idx - 1) / 8) * 12
+
+    local sx, sy = get_spawn(lvl.celx, lvl.cely)
+    lvl.spawnx = sx
+    lvl.spawny = sy
+
+    player.x = lvl.spawnx * 8
+    player.y = 16 + (lvl.spawny * 8)
+    player.dx, player.dy = 0, 0
+    player.waittime = 10
+    player.state = "waiting"
+    cells = {}
+    moves = 0
+end
+
+function reset_level()
+    cells = {}
+    moves = 0
+    player.x = lvl.spawnx * 8
+    player.y = 16 + (lvl.spawny * 8)
+    player.dx = 0
+    player.dy = 0
+    player.state = "waiting"
+    player.waiting = 0
+end

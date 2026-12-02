@@ -9,8 +9,11 @@ function _init()
     end
     init_title_menu()
     init_starfield()
-    _upd = update_title
-    _drw = draw_title
+    init_levels()
+    init_shake()
+    _upd = update_game
+    _drw = draw_game
+    loadlevel(1)
 end
 
 function _update60()

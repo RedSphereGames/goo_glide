@@ -1,11 +1,14 @@
 function update_game()
-    if btnp(4) or btnp(5) then
-        _upd = update_completed
-        _drw = draw_completed
-    end
+    update_player()
 end
 
 function draw_game()
-    cls(3)
-    print("game screen",30,30,7)
+    cls(0)
+    shake_camera()
+    draw_level()
+    draw_cells()
+    draw_player()
+    camera(0,0)
+    show_hint()
+    show_ui()
 end

@@ -11,9 +11,9 @@ function _init()
     init_starfield()
     init_levels()
     init_shake()
+    loadlevel(unlocked_lvl)
     _upd = update_game
     _drw = draw_game
-    loadlevel(1)
 end
 
 function _update60()

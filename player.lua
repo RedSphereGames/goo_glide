@@ -14,6 +14,8 @@ function draw_player()
 end
 
 function update_player()
+
+    
     
     if player.state == "waiting" then -- on level load
         player.dx, player.dy = 0, 0
@@ -36,8 +38,12 @@ function update_player()
 
         -- return to main title screen
         if btnp(5) then
+            reset_level()
+            unlocked_lvl = dget(0)
+            run_menu()
             _upd = update_title
             _drw = draw_title
+            return
         end
 
         if shake <= 0 then
@@ -118,8 +124,9 @@ function update_player()
         local nextlevel = lvl.idx+1
         if btn(4) then 
             if nextlevel <= #levels then
-                loadlevel(lvl.idx+1)
+                loadlevel(nextlevel)
             else
+                loadlevel(1)
                 _upd = update_completed
                 _drw = draw_completed
             end

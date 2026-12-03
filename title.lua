@@ -7,13 +7,13 @@ function update_title()
 
     if btn(4) then
         if title_idx == 1 then
-            -- load level her then go to game
+            -- load level here then go to game
             _upd = update_game
-            _draw = draw_game
+            _drw = draw_game
         elseif title_idx == 2 then
             -- select screen
             _upd = update_select
-            _draw = draw_select
+            _drw = draw_select
         elseif title_idx == 3 then
             extcmd('shutdown')
         end
@@ -41,6 +41,10 @@ function draw_title_menu()
 end
 
 function init_title_menu()
+    run_menu()
+end
+
+function run_menu()
     title_idx = 1
     title_ele = {
         unlocked_lvl > 1 and "continue" or "new game",

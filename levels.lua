@@ -9,6 +9,9 @@ function init_levels()
     levels = {
         { idx = 1, par=4, total=18, hint="fill the maze with goo\nto beat the level" },
         { idx = 2, par=10, total=26, hint="press 🅾️ to\nrestart a level" },
+        { idx = 3, par=8, total=33, hint="press ❎ to return\nto main menu" },
+        { idx = 4, par=9, total=60 },
+        { idx = 5, par=9, total=30 },
     }
 end
 
@@ -56,4 +59,31 @@ function reset_level()
     player.dy = 0
     player.state = "waiting"
     player.waiting = 0
+end
+
+function get_stars(moves, par)
+  if par <= 0 then return 0 end
+  if moves <= par then return 3 end
+  if moves <= flr(par * 1.35) then return 2 end
+  return 1
+end
+
+function save_level()
+  local next = lvl.idx+1
+  if next > #levels then next = #levels end -- stops the game saving a level beyond whats been created
+  dset(0, next) -- save next unlocked level
+
+  -- check current level stars and only save over if new star rating is bigger than the old one
+  local old_stars = dget(lvl.idx)
+  local new_stars = get_stars(moves,lvl.par)
+  if new_stars > old_stars then
+    dset(lvl.idx, new_stars)
+  end
+end
+
+function wipe_save()
+    for i=0,63 do
+        dset(i,0)
+    end
+    unlocked_lvl=1
 end

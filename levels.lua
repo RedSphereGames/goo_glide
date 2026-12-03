@@ -1,9 +1,11 @@
 
 function init_levels()
     levels = {}
+    splats = {}
     cells = {}
     moves = 0
     poptimer = 0
+    splattimer = 0
     levels = {
         { idx = 1, par=4, total=18, hint="fill the maze with goo\nto beat the level" },
         { idx = 2, par=10, total=26, hint="press 🅾️ to\nrestart a level" },

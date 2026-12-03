@@ -93,6 +93,8 @@ function update_player()
             if fget(tile, 0) then
                 -- add tiem to shake_camera
                 shake = 2
+                sfx(flr(rnd(3)))
+                create_splash()
 
                 -- change sprites to wall hit sprites
                 if player.dx == 1 then player.spr = 17 end

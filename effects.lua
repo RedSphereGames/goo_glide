@@ -31,3 +31,44 @@ function shake_camera()
         camera(0,0)
     end
 end
+
+
+function create_splash()
+    for i = 1, 10 do
+        local ang = atan2(-player.dx, -player.dy) + (rnd(0.4) - 0.2)
+        local spd = 0.6 + rnd(1.4)
+        add(splats, {
+            x = player.x + 4 + player.dx * 4,
+            y = player.y + 4 + player.dy * 4,
+            dx = cos(ang) * spd,
+            dy = sin(ang) * spd,
+            life = 8 + flr(rnd(8)),
+            col = 11
+        })
+    end
+end
+
+function update_splats()
+    for p in all(splats) do
+        p.x += p.dx
+        p.y += p.dy
+        p.dx *= 0.95
+        p.dy *= 0.95
+        p.dy = p.dy * 0.95 + 0.12
+        p.life -= 1
+        if p.life <= 0 then
+            del(splats, p)
+        end
+    end
+end
+
+function draw_splats()
+    for p in all(splats) do
+        local r = p.life > 4 and 1 or 0
+        if r > 0 then
+            circfill(p.x, p.y, r, p.col)
+        else
+            pset(p.x, p.y, p.col)
+        end
+    end
+end

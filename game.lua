@@ -1,5 +1,6 @@
 function update_game()
     update_player()
+    update_splats()
 end
 
 function draw_game()
@@ -7,6 +8,7 @@ function draw_game()
     shake_camera()
     draw_level()
     draw_cells()
+    draw_splats()
     draw_player()
     camera(0,0)
     show_hint()

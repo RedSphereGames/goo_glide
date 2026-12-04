@@ -14,6 +14,7 @@ function _init()
     loadlevel(unlocked_lvl)
     _upd = update_title
     _drw = draw_title
+    
 end
 
 function _update60()

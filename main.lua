@@ -18,11 +18,11 @@ function _init()
     end
 
     sel_idx = sel_idx or 1
-    
+
     init_shake()
     loadlevel(unlocked_lvl)
-    _upd = update_select
-    _drw = draw_select
+    _upd = update_title
+    _drw = draw_title
     
 end
 

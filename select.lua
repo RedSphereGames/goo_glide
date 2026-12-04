@@ -73,9 +73,17 @@ function draw_select()
     local stars = best_stars[sel_idx]
     print("par:"..par_text, start_x, my_y, 7)
     print("stars", 70,my_y,7)
-    if stars > 0 then spr(4,94,my_y-2) else spr(64,94,my_y-2) end
-    if stars > 1 then spr(4,104,my_y-2)  else spr(64,104,my_y-2) end
-    if stars > 2 then spr(4,114,my_y-2)  else spr(64,114,my_y-2) end
+    
+
+    for i=0,2 do
+        if stars <= i then
+            pal(10,5)
+            pal(7,5)
+            pal(9,5)
+        end
+        spr(4,94+i*10, my_y-2)
+        pal()
+    end
     line(start_x, my_y+9, start_x+115, my_y+9, 2)
 
     

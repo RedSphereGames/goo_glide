@@ -30,19 +30,22 @@ function draw_select()
     cls(1)
 
     local title = "select level";
-    local start_x, start_y = 6, 15
+    local start_x, start_y = 6, 18
     local rows, cols = 5,8
     local w, h = 11,11
     local rad = 0
     local bg = 11
     local selcol = 8
-    local tcol = 3
+    local tcol = 0
     local offset_x = w + 4
+    local offset_y = h + 4
 
-    print("select level", 40, 4, 7)
+    -- title
+    print("select level", 40, 6, 7)
     
+    -- loop trhough levels, only make active unlocked levels
     for i=0, rows-1 do
-        local ypos = i*start_y+start_y
+        local ypos = i*offset_y+start_y
         
         for j=0,cols-1 do
             local index = (j+1)+(8*i)
@@ -62,5 +65,21 @@ function draw_select()
         end
     end
 
+    -- add in info bar for par score and star rating
+    local my_y = 100
+    line(start_x, my_y-5, start_x+115, my_y-5, 2)
+    local par = levels[sel_idx].par
+    local par_text = par > 0 and par or "-"
+    local stars = best_stars[sel_idx]
+    print("par:"..par_text, start_x, my_y, 7)
+    print("stars", 70,my_y,7)
+    if stars > 0 then spr(4,94,my_y-2) else spr(64,94,my_y-2) end
+    if stars > 1 then spr(4,104,my_y-2)  else spr(64,104,my_y-2) end
+    if stars > 2 then spr(4,114,my_y-2)  else spr(64,114,my_y-2) end
+    line(start_x, my_y+9, start_x+115, my_y+9, 2)
+
+    
+
+    print("🅾️ to start, ❎ for main menu", start_x, 116, 3)
     
 end

@@ -147,7 +147,6 @@ function update_player()
         -- return to main title screen
         if btnp(5) then
             unlocked_lvl = dget(0)
-            music_on = false
             reset_level()
             _upd = update_title
             _drw = draw_title

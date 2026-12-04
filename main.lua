@@ -7,13 +7,22 @@ function _init()
         unlocked_lvl = 1
         dset(0, 1)
     end
+    
     init_title_menu()
     init_starfield()
     init_levels()
+    
+    best_stars = best_stars or {}
+    for i = 1, #levels do
+        best_stars[i] = dget(i)
+    end
+
+    sel_idx = sel_idx or 1
+    
     init_shake()
     loadlevel(unlocked_lvl)
-    _upd = update_title
-    _drw = draw_title
+    _upd = update_select
+    _drw = draw_select
     
 end
 

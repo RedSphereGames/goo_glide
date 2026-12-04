@@ -7,7 +7,7 @@ function update_title()
 
     if btn(4) then
         if title_idx == 1 then
-            -- load level here then go to game
+            loadlevel(unlocked_lvl)
             _upd = update_game
             _drw = draw_game
         elseif title_idx == 2 then

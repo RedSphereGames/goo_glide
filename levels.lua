@@ -13,6 +13,16 @@ function init_levels()
         { idx = 4, par=9, total=60 },
         { idx = 5, par=9, total=30 },
     }
+    popup = {
+        t = 0,
+        yt = 30,
+        y = 128,
+        target_y = 32,
+        delay = 30,
+        stars = 0,
+        viewstars = {0,0,0},
+        shown = 0
+    }
 end
 
 
@@ -32,6 +42,7 @@ function get_spawn(cx, cy)
 end
 
 function loadlevel(idx)
+    popup.shown = 0
     lvl = levels[idx]
     lvl.idx = idx
     lvl.celx = ((idx - 1) % 8) * 16

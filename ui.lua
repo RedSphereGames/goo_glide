@@ -46,13 +46,60 @@ function get_percentage()
     return flr(#cells / lvl.total * 100)
 end
 
+
+function update_level_end()
+    if player.state=="success" then
+        popup.t += 1
+        local diff = popup.target_y - popup.y
+        if abs(diff) > 0.25 then
+            popup.y += diff * 0.15
+        else
+            popup.y = popup.target_y
+        end
+
+        for i=1, 3 do
+            if popup.t == i*30 + 30 then
+                popup.viewstars[i] = 1
+                if popup.stars >= i then
+                    sfx(i+2)
+                end
+            end
+        end
+    end
+end
+
 function show_level_end()
-    save_level()
-    local text = "success: "..tostr(get_stars(moves,lvl.par)).." stars won"
-    print(text, 64 - (#text*2), 40, 7)
+    if player.state=="success" then
+        local leveltext = "level "..tostr(lvl.idx).." complete"
+        local buttontext1 = "press 🅾️ to continue"
+        local buttontext2 = "press ❎ for main menu"
+
+        rrectfill(12,popup.y-2,104,68,2,11)
+        rrectfill(14,popup.y,100,64,2,1)
+        print(leveltext, 64-(#leveltext*2), popup.y+8,7)
+        spr(32,32,popup.y+20,2,2)
+        spr(32,56,popup.y+20,2,2)
+        spr(32,80,popup.y+20,2,2)
+
+        for i=1,3 do
+            if popup.stars >= i and popup.viewstars[i] == 1 then
+                spr(34,(24*i)+8, popup.y+20,2,2)
+            end
+        end
+
+        if popup.t >= 140 then
+            print(buttontext1, 64-(#buttontext1*2), popup.y+44,7)
+            print(buttontext2, 64-(#buttontext2*2), popup.y+52,7)
+        end
+    end
+
 end
 
 function show_game_end()
     print("completed", 40, 40, 7)
+
 end
+
+
+
 

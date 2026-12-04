@@ -38,9 +38,9 @@ function update_player()
 
         -- return to main title screen
         if btnp(5) then
-            reset_level()
             unlocked_lvl = dget(0)
             run_menu()
+            reset_level()
             _upd = update_title
             _drw = draw_title
             return
@@ -58,12 +58,25 @@ function update_player()
         elseif btnp(3) then player.dy = 1 end
         if player.dx != 0 or player.dy != 0 then
             player.state = "moving"
+            return
         end
 
         -- cehck to see if we've covered all the empty spaces with goo
         -- and go to success state for end of level popup and to save level data
         if #cells == lvl.total then
+            save_level()
+            
             player.state = "success"
+            popup = {
+                t = 0,
+                y = 90,
+                target_y = 32,
+                stars = get_stars(moves,lvl.par),
+                delay = 30,
+                viewstars = {0,0,0},
+                shown = 1
+            }
+            return
         end
 
 
@@ -130,6 +143,16 @@ function update_player()
                 _upd = update_completed
                 _drw = draw_completed
             end
+        end
+        -- return to main title screen
+        if btnp(5) then
+            unlocked_lvl = dget(0)
+            
+            reset_level()
+            _upd = update_title
+            _drw = draw_title
+            run_menu()
+            return
         end
     end
     

@@ -12,8 +12,8 @@ function _init()
     init_levels()
     init_shake()
     loadlevel(unlocked_lvl)
-    _upd = update_game
-    _drw = draw_game
+    _upd = update_title
+    _drw = draw_title
 end
 
 function _update60()

@@ -12,6 +12,10 @@ function update_title()
             _drw = draw_game
         elseif title_idx == 2 then
             -- select screen
+            best_stars = best_stars or {}
+            for i = 1, #levels do
+                best_stars[i] = dget(i)
+            end
             _upd = update_select
             _drw = draw_select
         elseif title_idx == 3 then

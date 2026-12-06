@@ -56,11 +56,13 @@ function draw_select()
                 tcol = 6
             end
 
-            rrectfill(xpos,ypos,w,h,rad,bg)
-            print(index,xpos+6 - (#tostr(index)*2),ypos+3,tcol)
+            if index <= #levels then
+                rrectfill(xpos,ypos,w,h,rad,bg)
+                print(index,xpos+6 - (#tostr(index)*2),ypos+3,tcol)
 
-            if index == sel_idx then
-                rrect(xpos-1,ypos-1,w+2,h+2,rad,selcol)
+                if index == sel_idx then
+                    rrect(xpos-1,ypos-1,w+2,h+2,rad,selcol)
+                end
             end
         end
     end

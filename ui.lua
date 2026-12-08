@@ -29,7 +29,7 @@ function show_top_bar()
     local cx = 48
     if #cells >= 10 then cx = 46 end
     print("level "..lvl.idx,6,5,11)
-    print("cells:"..#cells,cx,5,11)
+    print("slimed:"..#cells,cx,5,11)
     print("moves:"..moves,90,5,11)
 end
 
@@ -74,7 +74,7 @@ function show_level_end()
         local buttontext1 = "press 🅾️ to continue"
         local buttontext2 = "press ❎ for main menu"
 
-        rrectfill(12,popup.y-2,104,68,2,11)
+        rrectfill(12,popup.y-2,104,68,2,3)
         rrectfill(14,popup.y,100,64,2,1)
         print(leveltext, 64-(#leveltext*2), popup.y+8,7)
         spr(32,32,popup.y+20,2,2)

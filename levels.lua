@@ -18,19 +18,19 @@ function init_levels()
         { idx = 9, par=19, total=52 },
         { idx = 10, par=19, total=45 },
         { idx = 11, par=13, total=84 },
-        { idx = 12, par=0, total=0 },
-        { idx = 13, par=0, total=0 },
-        { idx = 14, par=0, total=0 },
-        { idx = 15, par=0, total=0 },
-        { idx = 16, par=0, total=0 },
-        { idx = 17, par=0, total=0 },
-        { idx = 18, par=0, total=0 },
+        { idx = 12, par=21, total=68 },
+        { idx = 13, par=14, total=57 },
+        { idx = 14, par=12, total=42 },
+        { idx = 15, par=16, total=60 },
+        { idx = 16, par=22, total=64 },
+        { idx = 17, par=18, total=70 },
+        { idx = 18, par=19, total=42 },
         { idx = 19, par=0, total=0 },
         { idx = 20, par=0, total=0 },
         { idx = 21, par=0, total=0 },
         { idx = 22, par=0, total=0 },
         { idx = 23, par=0, total=0 },
-        { idx = 24, par=0, total=0 },
+        { idx = 24, par=31, total=83 },
         { idx = 25, par=0, total=0 },
         { idx = 26, par=0, total=0 },
         { idx = 27, par=0, total=0 },
@@ -116,8 +116,10 @@ end
 
 function save_level()
   local next = lvl.idx+1
-  if next > #levels then next = #levels end -- stops the game saving a level beyond whats been created
-  dset(0, next) -- save next unlocked level
+  if next > unlocked_lvl then
+    if next > #levels  then next = #levels end -- stops the game saving a level beyond whats been created
+    dset(0, next) -- save next unlocked level
+  end
 
   -- check current level stars and only save over if new star rating is bigger than the old one
   local old_stars = dget(lvl.idx)

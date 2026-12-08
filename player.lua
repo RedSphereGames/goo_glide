@@ -34,6 +34,7 @@ function update_player()
         -- level reset button
         if btnp(4) then
             reset_level()
+            return
         end
 
         -- return to main title screen
@@ -135,7 +136,7 @@ function update_player()
         player.dx, player.dy = 0, 0
         player.spr = 1
         local nextlevel = lvl.idx+1
-        if btn(4) then 
+        if btnp(4) then 
             if nextlevel <= #levels then
                 loadlevel(nextlevel)
             else

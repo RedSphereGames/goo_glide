@@ -27,7 +27,8 @@ end
 function draw_title()
     cls(0)
     draw_starfield()
-    spr(64,32,6,8,4)
+    spr(65,40,6,7,1)
+    spr(80,32,14,8,3)
     spr(72,32,38,8,4)
     draw_title_menu()
 end
